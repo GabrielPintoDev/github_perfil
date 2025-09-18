@@ -5,16 +5,28 @@ import styles from "./ReposList.module.css";
 const ReposList = ({ nomeUsuario }) => {
     const [repos, setRepos] = useState([]);
     const [estaCarregando, setEstaCarregando] = useState(true);
+    const [erro, setErro] = useState(null);
 
     useEffect(() => {
         setEstaCarregando(true);
+        setErro(null);
+
         fetch(`https://api.github.com/users/${nomeUsuario}/repos`)
-        .then(res => res.json())
-        .then(resJson => {
+        .then ((res) => {
+            if (!res.ok) {
+                throw new Error("Usuário não encontrado");
+            }
+            return res.json();
+        })
+        .then((resJson) => {
             setTimeout(() => {
                 setEstaCarregando(false);
                 setRepos(resJson);
-            }, 3000);
+            }, 1500);
+        })
+        .catch((err) => {
+            setEstaCarregando(false);
+            setErro(err.message);
         })
     }, [nomeUsuario])
 
@@ -22,6 +34,8 @@ const ReposList = ({ nomeUsuario }) => {
         <div className="container">
             {estaCarregando ? (
                 <h1>Carregando...</h1>
+            ) : erro ? (
+                <h2 style={{ color: "red" }}>{erro}</h2>
             ) : (
             <ul className={styles.list}>
                 {/* {repos.map(repositorio => ( */}

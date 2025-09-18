@@ -3,6 +3,7 @@ import { useState } from "react";
 import Perfil from "./components/Perfil";
 import Formulario from "./components/formulario"
 import ReposList from "./components/ReposList"
+import styles from "./app.module.css"
 
 function App() {
   const [formularioEstaVisivel, setFormularioEstaVisivel] = useState(true);
@@ -10,7 +11,9 @@ function App() {
 
   return (
     <>
-      <input type="text" onBlur={(e) => setNomeUsuario(e.target.value)} />
+      <div className={styles.nomeUsuario}>
+        <input className={styles.nomeUsuarioItem} type="text" onBlur={(e) => setNomeUsuario(e.target.value)} placeholder="Digite o usuário"/>
+      </div>
 
       {nomeUsuario.length > 4 && (
         <>

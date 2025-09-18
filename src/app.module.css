@@ -1,0 +1,13 @@
+.nomeUsuario {
+    background-color: var(--corPrincipal);
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+}
+
+.nomeUsuarioItem {
+    border-radius: 8px;
+    border: solid 1px var(--corSecundaria);
+    height: 32px;
+    text-align: center;
+}
